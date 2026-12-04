@@ -118,7 +118,7 @@
     <h1>Laïana Perfumería</h1>
     <p>DESCUBRE LA ELEGANCIA EN CADA GOTA</p>
     <div class="brand-seal">
-        <img src="https://github.com/Osmar8676/Visualizadores/blob/main/Imagen1.png?raw=true" alt="Laïana Logo">
+        <img src="https://i.postimg.cc/9XJsrVYy/Logo-Laiana.png" alt="Laïana Logo">
     </div>
 </header>
 
@@ -137,115 +137,209 @@
 
 
 
+
+
+
+
+<!-- Importamos una fuente elegante de Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
-        /* Contenedor principal para centrar y dar espacio */
-        .promo-banner {
-            width: 100%;
-            padding: 20px 0 40px 0;
-            display: flex;
-            justify-content: center;
-            font-family: sans-serif;
-        }
+    .promo-banner {
+        position: relative;
+        width: 100%;
+        height: 12cm; /* Altura exacta de  centímetros */
+        overflow: hidden;
+        background-color: #0a0a0a;
+        font-family: 'Montserrat', sans-serif;
+    }
 
-        /* El contenedor del video con proporción 2:1 */
-        .video-container {
-            width: 95%;
-            max-width: 1200px;
-            aspect-ratio: 2 / 1; /* Simplificado de 10/5 */
-            margin: 0 auto;
-            background: #000;
-            refer: hidden;
-            border-radius: 8px; /* Bordes un poco más suaves */
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            position: relative;
-            overflow: hidden;
-        }
+    .video-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
 
-        /* Ajuste del elemento video */
-        #promoVideo {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            cursor: pointer;
-        }
+    .video-container video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.02);
+        transition: transform 8s ease-out;
+    }
 
-        /* Opcional: Estilo responsivo para móviles (puedes cambiar la proporción aquí) */
-        @media (max-width: 768px) {
-            .video-container {
-                aspect-ratio: 16 / 9; /* Proporción más estándar en móviles */
-                width: 100%;
-                border-radius: 0;
-            }
+    .promo-banner:hover .video-container video {
+        transform: scale(1.06);
+    }
+
+    /* Degradado oscuro ajustado a un banner compacto */
+    .video-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.45) 60%,
+            rgba(0, 0, 0, 0.25) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Centrado verticalmente para aprovechar los 7cm */
+        align-items: flex-start; /* Alineado a la izquierda para un look tipo cinta cinematográfica */
+        text-align: left;
+        padding: 1rem 2.5rem;
+        color: #ffffff;
+    }
+
+    .promo-content {
+        max-width: 600px;
+        animation: fadeInUp 1.2s ease-out forwards;
+    }
+
+    .promo-tag {
+        display: inline-block;
+        font-size: 0.65rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 0.3rem;
+        font-weight: 600;
+    }
+
+    .promo-title {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.3rem, 2.5vw, 2rem);
+        margin: 0 0 0.4rem 0;
+        letter-spacing: 1.5px;
+        line-height: 1.1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .promo-subtitle {
+        font-size: 0.85rem;
+        font-weight: 300;
+        color: #e0e0e0;
+        margin: 0 0 0.9rem 0;
+        line-height: 1.3;
+    }
+
+    /* Botón compacto estilo cristal */
+    .promo-btn {
+        display: inline-block;
+        padding: 8px 22px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(212, 175, 55, 0.6);
+        border-radius: 50px;
+        transition: all 0.35s ease;
+    }
+
+    .promo-btn:hover {
+        background: #d4af37;
+        color: #000000;
+        border-color: #d4af37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        transform: translateY(-1px);
+    }
+
+    /* Botón flotante de sonido adaptado */
+    .sound-toggle {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+        width: 34px;
+        height: 34px;
+        font-size: 0.85rem;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .sound-toggle:hover {
+        background: rgba(212, 175, 55, 0.8);
+        border-color: #d4af37;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
         }
-    </style>
-</head>
-<body>
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
 
 <section class="promo-banner">
     <div class="video-container">
-        <!-- Puedes añadir el atributo poster="imagen.jpg" aquí -->
-        <video id="promoVideo" controls autoplay muted loop playsinline></video>
+        <video id="promoVideo" autoplay muted loop playsinline></video>
+        
+        <button id="soundToggle" class="sound-toggle" aria-label="Activar o desactivar sonido" title="Sonido">
+            🔇
+        </button>
+
+        <div class="video-overlay">
+            <div class="promo-content">
+                <span class="promo-tag">Nueva Colección Exclusiva</span>
+                <h2 class="promo-title">La Esencia de la Distinción</h2>
+                <p class="promo-subtitle">Fragancias diseñadas para dejar una huella inolvidable en cada instante.</p>
+                
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Cargamos la librería HLS.js desde CDN -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
 <script>
     (function() {
         var video = document.getElementById('promoVideo');
-        var videoSrc = 'https://slimages.macysassets.com/is/content/MacysInc/6371360529112-AVS.m3u8?packagedStreaming=true';
+        var soundBtn = document.getElementById('soundToggle');
+        var videoSrc = 'https://www.es.afnan.com/cdn/shop/videos/c/vp/04e2c516734247fa921ae4f1352e26fe/04e2c516734247fa921ae4f1352e26fe.HD-1080p-4.8Mbps-66568088.mp4?v=0';
 
-        // Función para manejar el inicio de la reproducción
         function startPlayback() {
             var playPromise = video.play();
             if (playPromise !== undefined) {
-                playPromise.catch(function(error) {
-                    console.warn("Auto-play prevenido por el navegador. El usuario debe interactuar.");
+                playPromise.catch(function() {
+                    console.warn("Auto-play prevenido por el navegador.");
                 });
             }
         }
 
-        // 1. Comprobar si HLS.js es soportado (Chrome, Firefox, Edge, Android)
-        if (Hls.isSupported()) {
-            var hls = new Hls({
-                capLevelToPlayerSize: true, // Optimiza la calidad según el tamaño del contenedor
-                autoStartLoad: true
-            });
+        if (videoSrc.includes('.m3u8') && Hls.isSupported()) {
+            var hls = new Hls({ capLevelToPlayerSize: true, autoStartLoad: true });
             hls.loadSource(videoSrc);
             hls.attachMedia(video);
-            hls.on(Hls.Events.MANIFEST_PARSED, function() {
-                startPlayback();
-            });
-            
-            // Manejo de errores de red
-            hls.on(Hls.Events.ERROR, function (event, data) {
-                if (data.fatal) {
-                    switch (data.type) {
-                        case Hls.ErrorTypes.NETWORK_ERROR:
-                            hls.startLoad();
-                            break;
-                        case Hls.ErrorTypes.MEDIA_ERROR:
-                            hls.recoverMediaError();
-                            break;
-                        default:
-                            hls.destroy();
-                            break;
-                    }
-                }
-            });
-
-        } 
-        // 2. Comprobar soporte nativo (Safari en macOS e iOS)
-        else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            hls.on(Hls.Events.MANIFEST_PARSED, startPlayback);
+        } else {
             video.src = videoSrc;
-            video.addEventListener('loadedmetadata', function() {
-                startPlayback();
-            });
+            video.addEventListener('loadedmetadata', startPlayback);
         }
+
+        soundBtn.addEventListener('click', function() {
+            video.muted = !video.muted;
+            soundBtn.textContent = video.muted ? '🔇' : '🔊';
+        });
     })();
 </script>
+
+
 
 
 
@@ -1185,88 +1279,207 @@
 
 
 
+<!-- Importamos una fuente elegante de Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
-        /* Estilos del Banner */
-        .promo-banner {
-            width: 100%;
-            padding: 20px 0 40px 0;
-            display: flex;
-            justify-content: center;
-        }
+    .promo-banner-ella {
+        position: relative;
+        width: 100%;
+        height: 12cm; /* Altura exacta de 12 centímetros */
+        overflow: hidden;
+        background-color: #0a0a0a;
+        font-family: 'Montserrat', sans-serif;
+    }
 
-        /* Contenedor con proporción 2:1 (10/5) */
-        .video-container {
-            width: 95%;
-            max-width: 1200px;
-            aspect-ratio: 2 / 1;
-            margin: 0 auto;
-            background: #000;
-            overflow: hidden;
-            border-radius: 4px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
+    .video-container-ella {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
 
-        #promoVideoElla {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
+    .video-container-ella video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.02);
+        transition: transform 8s ease-out;
+    }
 
-        /* Ajuste para móviles */
-        @media (max-width: 768px) {
-            .video-container {
-                aspect-ratio: 16 / 9;
-                width: 100%;
-            }
-        }
-    </style>
-</head>
-<body>
+    .promo-banner-ella:hover .video-container-ella video {
+        transform: scale(1.06);
+    }
 
-<section class="promo-banner">
-    <div class="video-container">
-        <video id="promoVideoElla" controls autoplay muted loop playsinline></video>
+    /* Degradado oscuro y contorno visual idéntico */
+    .video-overlay-ella {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.45) 60%,
+            rgba(0, 0, 0, 0.25) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+        padding: 1.5rem 3rem;
+        color: #ffffff;
+    }
+
+    .promo-content-ella {
+        max-width: 600px;
+        animation: fadeInUpElla 1.2s ease-out forwards;
+    }
+
+    .promo-tag-ella {
+        display: inline-block;
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+    }
+
+    .promo-title-ella {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.5rem, 3vw, 2.3rem);
+        margin: 0 0 0.5rem 0;
+        letter-spacing: 1.5px;
+        line-height: 1.1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .promo-subtitle-ella {
+        font-size: 0.9rem;
+        font-weight: 300;
+        color: #e0e0e0;
+        margin: 0 0 1.1rem 0;
+        line-height: 1.4;
+    }
+
+    /* Botón estilo cristal */
+    .promo-btn-ella {
+        display: inline-block;
+        padding: 9px 24px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(212, 175, 55, 0.6);
+        border-radius: 50px;
+        transition: all 0.35s ease;
+    }
+
+    .promo-btn-ella:hover {
+        background: #d4af37;
+        color: #000000;
+        border-color: #d4af37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        transform: translateY(-1px);
+    }
+
+    /* Botón flotante de sonido */
+    .sound-toggle-ella {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .sound-toggle-ella:hover {
+        background: rgba(212, 175, 55, 0.8);
+        border-color: #d4af37;
+    }
+
+    @keyframes fadeInUpElla {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<section class="promo-banner-ella">
+    <div class="video-container-ella">
+        <video id="promoVideoElla" autoplay muted loop playsinline></video>
+        
+        <button id="soundToggleElla" class="sound-toggle-ella" aria-label="Activar o desactivar sonido" title="Sonido">
+            🔇
+        </button>
+
+        <div class="video-overlay-ella">
+            <div class="promo-content-ella">
+                <span class="promo-tag-ella">Fragancias para Ella</span>
+                <h2 class="promo-title-ella">Aura de Elegancia Natural</h2>
+                <p class="promo-subtitle-ella">Notas florales y envolventes diseñadas para dejar una huella inolvidable en cada instante.</p>
+                
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Librería HLS.js -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
 <script>
     (function() {
         var video = document.getElementById('promoVideoElla');
-        // Tu nuevo enlace de video
+        var soundBtn = document.getElementById('soundToggleElla');
+        // Cambia esta URL por el video de Fragancias para Ella cuando lo tengas
         var videoSrc = 'https://slimages.macysassets.com/is/content/MacysInc/1771683221570-AVS.m3u8?packagedStreaming=true';
 
-        function playVideo() {
+        function startPlayback() {
             var playPromise = video.play();
             if (playPromise !== undefined) {
-                playPromise.catch(function(error) {
-                    console.log("Reproducción automática bloqueada, esperando interacción.");
+                playPromise.catch(function() {
+                    console.warn("Auto-play prevenido por el navegador.");
                 });
             }
         }
 
-        if (Hls.isSupported()) {
-            var hls = new Hls({
-                capLevelToPlayerSize: true
-            });
+        if (videoSrc.includes('.m3u8') && Hls.isSupported()) {
+            var hls = new Hls({ capLevelToPlayerSize: true, autoStartLoad: true });
             hls.loadSource(videoSrc);
             hls.attachMedia(video);
-            hls.on(Hls.Events.MANIFEST_PARSED, function() {
-                playVideo();
-            });
-        } 
-        else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-            // Soporte nativo para Safari/iOS
+            hls.on(Hls.Events.MANIFEST_PARSED, startPlayback);
+        } else {
             video.src = videoSrc;
-            video.addEventListener('loadedmetadata', function() {
-                playVideo();
-            });
+            video.addEventListener('loadedmetadata', startPlayback);
         }
+
+        soundBtn.addEventListener('click', function() {
+            video.muted = !video.muted;
+            soundBtn.textContent = video.muted ? '🔇' : '🔊';
+        });
     })();
 </script>
+
+
+
 
 
 
@@ -2981,94 +3194,204 @@
         
         
 
+<!-- Importamos una fuente elegante de Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
 <style>
-        /* Estilos base del banner */
-        .promo-banner {
-            width: 100%;
-            padding: 20px 0 40px 0;
-            display: flex;
-            justify-content: center;
-        }
+    .promo-banner-el {
+        position: relative;
+        width: 100%;
+        height: 12cm; /* Altura exacta de 12 centímetros */
+        overflow: hidden;
+        background-color: #0a0a0a;
+        font-family: 'Montserrat', sans-serif;
+    }
 
-        /* Contenedor con proporción 2:1 */
-        .video-container {
-            width: 95%;
-            max-width: 1200px;
-            aspect-ratio: 2 / 1;
-            margin: 0 auto;
-            background: #000;
-            overflow: hidden;
-            border-radius: 4px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            position: relative;
-        }
+    .video-container-el {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
 
-        /* El video ocupa todo el contenedor */
-        #promoVideoEl {
-            width: 100%;
-            height: 100%;
-            object-fit: cover; /* Recorta ligeramente para llenar el área sin deformar */
-            display: block;
-        }
+    .video-container-el video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.02);
+        transition: transform 8s ease-out;
+    }
 
-        /* Responsividad para pantallas pequeñas */
-        @media (max-width: 768px) {
-            .video-container {
-                aspect-ratio: 16 / 9; /* Más cómodo para móviles */
-                width: 100%;
-                border-radius: 0;
-            }
-        }
-    </style>
-</head>
-<body>
+    .promo-banner-el:hover .video-container-el video {
+        transform: scale(1.06);
+    }
 
-<section class="promo-banner">
-    <div class="video-container">
-        <!-- Atributos esenciales para asegurar el autoplay en navegadores modernos -->
-        <video id="promoVideoEl" controls autoplay muted loop playsinline></video>
+    /* Degradado oscuro y contorno visual idéntico */
+    .video-overlay-el {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.85) 0%,
+            rgba(0, 0, 0, 0.45) 60%,
+            rgba(0, 0, 0, 0.25) 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+        padding: 1.5rem 3rem;
+        color: #ffffff;
+    }
+
+    .promo-content-el {
+        max-width: 600px;
+        animation: fadeInUpEl 1.2s ease-out forwards;
+    }
+
+    .promo-tag-el {
+        display: inline-block;
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #d4af37;
+        margin-bottom: 0.4rem;
+        font-weight: 600;
+    }
+
+    .promo-title-el {
+        font-family: 'Cinzel', serif;
+        font-size: clamp(1.5rem, 3vw, 2.3rem);
+        margin: 0 0 0.5rem 0;
+        letter-spacing: 1.5px;
+        line-height: 1.1;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .promo-subtitle-el {
+        font-size: 0.9rem;
+        font-weight: 300;
+        color: #e0e0e0;
+        margin: 0 0 1.1rem 0;
+        line-height: 1.4;
+    }
+
+    /* Botón estilo cristal */
+    .promo-btn-el {
+        display: inline-block;
+        padding: 9px 24px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        text-decoration: none;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(212, 175, 55, 0.6);
+        border-radius: 50px;
+        transition: all 0.35s ease;
+    }
+
+    .promo-btn-el:hover {
+        background: #d4af37;
+        color: #000000;
+        border-color: #d4af37;
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        transform: translateY(-1px);
+    }
+
+    /* Botón flotante de sonido */
+    .sound-toggle-el {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        z-index: 10;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(6px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .sound-toggle-el:hover {
+        background: rgba(212, 175, 55, 0.8);
+        border-color: #d4af37;
+    }
+
+    @keyframes fadeInUpEl {
+        from {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<section class="promo-banner-el">
+    <div class="video-container-el">
+        <video id="promoVideoEl" autoplay muted loop playsinline></video>
+        
+        <button id="soundToggleEl" class="sound-toggle-el" aria-label="Activar o desactivar sonido" title="Sonido">
+            🔇
+        </button>
+
+        <div class="video-overlay-el">
+            <div class="promo-content-el">
+                <span class="promo-tag-el">Fragancias para Él</span>
+                <h2 class="promo-title-el">Carácter y Presencia Absoluta</h2>
+                <p class="promo-subtitle-el">Acordes amaderados e intensos creados para proyectar seguridad y distinción en cada paso.</p>
+                
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- Librería necesaria para que el .m3u8 funcione en Chrome/Edge/Firefox -->
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
 <script>
     (function() {
         var video = document.getElementById('promoVideoEl');
+        var soundBtn = document.getElementById('soundToggleEl');
+        // Cambia esta URL por el video de Fragancias para Él cuando lo tengas
         var videoSrc = 'https://slimages.macysassets.com/is/content/MacysInc/6370994756112-AVS.m3u8?packagedStreaming=true';
 
-        // Función de seguridad para iniciar reproducción
-        function forcePlay() {
-            var promise = video.play();
-            if (promise !== undefined) {
-                promise.catch(function(error) {
-                    console.warn("Autoplay bloqueado. El usuario debe activar el audio o interactuar.");
+        function startPlayback() {
+            var playPromise = video.play();
+            if (playPromise !== undefined) {
+                playPromise.catch(function() {
+                    console.warn("Auto-play prevenido por el navegador.");
                 });
             }
         }
 
-        if (Hls.isSupported()) {
-            var hls = new Hls({
-                // Mejora el rendimiento limitando la calidad al tamaño real del video
-                capLevelToPlayerSize: true 
-            });
+        if (videoSrc.includes('.m3u8') && Hls.isSupported()) {
+            var hls = new Hls({ capLevelToPlayerSize: true, autoStartLoad: true });
             hls.loadSource(videoSrc);
             hls.attachMedia(video);
-            hls.on(Hls.Events.MANIFEST_PARSED, function() {
-                forcePlay();
-            });
-        } 
-        else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-            // Soporte directo para Safari (macOS e iOS)
+            hls.on(Hls.Events.MANIFEST_PARSED, startPlayback);
+        } else {
             video.src = videoSrc;
-            video.addEventListener('loadedmetadata', function() {
-                forcePlay();
-            });
+            video.addEventListener('loadedmetadata', startPlayback);
         }
+
+        soundBtn.addEventListener('click', function() {
+            video.muted = !video.muted;
+            soundBtn.textContent = video.muted ? '🔇' : '🔊';
+        });
     })();
 </script>
-
 
 
 <div class="designer-group" data-designer="Azzaro">
