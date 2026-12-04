@@ -12,31 +12,96 @@
     <style>
         :root { 
             --brand-red: #be1622;    /* Franjas rojas */
-            --brand-gold: #c5a059;      /* Nombres diseñador */
-            --brand-cream: #FFFFFF;   /* Fondo general */
-            --white: #ffffff;      /* Fondo tarjeta producto */
+            --brand-gold: #c5a059;   /* Nombres diseñador */
+            --brand-cream: #FFFFFF;  /* Fondo general */
+            --white: #ffffff;        /* Fondo tarjeta producto */
             --black: #1a1a1a;
             --gender-bg: #f2ede4;    /* Fondo categorias */
         }
         
         body { 
-    font-family: 'Montserrat', sans-serif; 
-    background-color: var(--brand-cream); 
-    margin: 0; /* Esto elimina el espacio blanco en los bordes */
-    padding: 0; 
-    overflow-x: hidden; 
-}
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--brand-cream); 
+            margin: 0;
+            padding: 0; 
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Capa 1: Corazones grandes */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            pointer-events: none;
+            opacity: 0;
+            animation: cicloTamano 9s ease-in-out infinite;
+            animation-delay: 0s;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='%23be1622'%3E%3Cpath d='M105 115 C105 86, 60 86, 60 115 C60 144, 105 168, 105 184 C105 168, 150 144, 150 115 C150 86, 105 86, 105 115 Z' transform='rotate(-14 105 125)'/%3E%3Cpath d='M280 265 C280 238, 238 238, 238 265 C238 292, 280 314, 280 328 C280 314, 322 292, 322 265 C322 238, 280 238, 280 265 Z' transform='rotate(16 280 274)'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 380px 380px;
+        }
+
+        /* Capa 2: Corazones medianos */
+        .hearts-medium {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            opacity: 0;
+            animation: cicloTamano 9s ease-in-out infinite;
+            animation-delay: -3s;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='%23be1622'%3E%3Cpath d='M235 88 C235 69, 206 69, 206 88 C206 107, 235 123, 235 134 C235 123, 264 107, 264 88 C264 69, 235 69, 235 88 Z' transform='rotate(20 235 95)'/%3E%3Cpath d='M85 245 C85 227, 58 227, 58 245 C58 263, 85 278, 85 288 C85 278, 112 263, 112 245 C112 227, 85 227, 85 245 Z' transform='rotate(-18 85 252)'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 320px 320px;
+        }
+
+        /* Capa 3: Corazones pequeños */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0;
+            animation: cicloTamano 9s ease-in-out infinite;
+            animation-delay: -6s;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='%23be1622'%3E%3Cpath d='M165 65 C165 53, 147 53, 147 65 C147 77, 165 87, 165 94 C165 87, 183 77, 183 65 C183 53, 165 53, 165 65 Z' transform='rotate(12 165 70)'/%3E%3Cpath d='M65 165 C65 154, 49 154, 49 165 C49 176, 65 185, 65 191 C65 185, 81 176, 81 165 C81 154, 65 154, 65 165 Z' transform='rotate(-22 65 169)'/%3E%3Cpath d='M205 195 C205 185, 190 185, 190 195 C190 205, 205 213, 205 219 C205 213, 220 205, 220 195 C220 185, 205 185, 205 195 Z' transform='rotate(28 205 199)'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 260px 260px;
+        }
+
+        @keyframes cicloTamano {
+            0%, 45%, 100% {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            20% {
+                opacity: 0.16;
+                transform: scale(1);
+            }
+        }
         
         header { 
-    background-color: var(--brand-red); 
-    color: var(--white); 
-    text-align: center; 
-    padding: 35px 20px 70px 20px; 
-    position: relative; 
-    border-bottom: 3px solid var(--brand-gold);
-    width: 100%; /* Asegura el ancho total */
-    box-sizing: border-box; /* Evita que el padding ensanche la página */
-}
+            background-color: var(--brand-red); 
+            color: var(--white); 
+            text-align: center; 
+            padding: 35px 20px 70px 20px; 
+            position: relative; 
+            border-bottom: 3px solid var(--brand-gold);
+            width: 100%;
+            box-sizing: border-box;
+        }
 
         header h1 { 
             font-family: 'Amasis MT Pro Medium', 'Amasis MT', 'Palatino', 'Georgia', serif; 
@@ -48,18 +113,24 @@
         .brand-seal img { width: 120px; height: 120px; border-radius: 50%; border: 4px solid var(--brand-cream); box-shadow: 0 10px 25px rgba(0,0,0,0.15); background-color: var(--white); }
 
         .search-container { 
-    max-width: 1100px; /* Aquí es donde controlas el largo total */
-    margin: 100px auto 0 auto; 
-    padding: 0 40px; /* Un poco más de espacio a los lados en móviles */
-    text-align: center; 
-}
+            max-width: 1100px;
+            margin: 100px auto 0 auto; 
+            padding: 0 40px;
+            text-align: center; 
+        }
         #productSearch {
-    width: 100%; 
-    padding: 15px;      /* <--- Aumenta esto para que la barra sea más "gorda" */
-    font-size: 1.2rem;   /* <--- Aumenta esto para que la letra sea más grande */
-    border-radius: 50px; /* <--- Esto mantiene las puntas redondeadas */
-    /* ... resto del código ... */
-}
+            width: 100%; 
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: 1px solid #ddd;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-sizing: border-box;
+            outline: none;
+        }
+        #productSearch:focus {
+            border-color: var(--brand-gold);
+        }
 
         .catalog-container { max-width: 1200px; margin: 50px auto; padding: 0 20px; min-height: 400px; }
 
@@ -82,17 +153,19 @@
         @media (max-width: 992px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 650px) { .products-grid { grid-template-columns: 1fr; } }
 
-        .product-card { background: var(--white); border-radius: 2px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: transform 0.3s; }
+        .product-card { 
+            background: var(--white); 
+            border-radius: 2px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07); 
+            display: flex; 
+            flex-direction: column; 
+            transition: transform 0.3s; 
+        }
         
         .swiper { width: 100%; height: 350px; background: #fff; }
         .swiper-slide { display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; }
         .swiper-slide img { max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; }
-
-
-
-
-
-
         
         .swiper-button-next, .swiper-button-prev { color: var(--brand-red); transform: scale(0.5); }
 
@@ -114,6 +187,8 @@
 </head>
 <body>
 
+<div class="hearts-medium" aria-hidden="true"></div>
+
 <header>
     <h1>Laïana Perfumería</h1>
     <p>DESCUBRE LA ELEGANCIA EN CADA GOTA</p>
@@ -125,7 +200,6 @@
 <div class="search-container">
     <input type="text" id="productSearch" placeholder="Buscar fragancia o diseñador">
 </div>
-
 
 <div class="catalog-container">
     <div id="noResults" class="no-results">No se encontraron fragancias que coincidan.</div>
